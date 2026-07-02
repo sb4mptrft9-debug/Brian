@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siri Glow Effect</title>
+    <style>
+        body {
+            background-color: #000;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        #power-button {
+            padding: 20px 40px;
+            font-size: 24px;
+            border: none;
+            border-radius: 50%;
+            background-color: rgba(0, 191, 255, 0.6);
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+        }
+        #power-button:hover {
+            background-color: rgba(0, 191, 255, 1);
+            transform: scale(1.1);
+        }
+        body.glow {
+            background: radial-gradient(circle, rgba(0, 191, 255, 0.6), rgba(0, 0, 0, 1));
+            transition: background 0.8s ease, transform 0.8s ease;
+        }
+    </style>
+</head>
+<body>
+    <button id="power-button">Power</button>
+    <script>
+        document.getElementById('power-button').addEventListener('click', function() {
+            document.body.classList.toggle('glow');
+        });
+    </script>
+</body>
+</html>
